@@ -1,0 +1,512 @@
+{
+  "split_metadata": {
+    "discovery_dates": [
+      "2026-07-01",
+      "2026-07-02",
+      "2026-07-03",
+      "2026-07-06",
+      "2026-07-07",
+      "2026-07-08",
+      "2026-07-09",
+      "2026-07-10",
+      "2026-07-13",
+      "2026-07-14",
+      "2026-07-15",
+      "2026-07-16",
+      "2026-07-17",
+      "2026-07-20",
+      "2026-07-21",
+      "2026-07-22",
+      "2026-07-23",
+      "2026-07-24",
+      "2026-07-27",
+      "2026-07-28",
+      "2026-07-29",
+      "2026-07-30",
+      "2026-07-31",
+      "2026-08-03",
+      "2026-08-04",
+      "2026-08-05",
+      "2026-08-06",
+      "2026-08-07",
+      "2026-08-10",
+      "2026-08-11",
+      "2026-08-12",
+      "2026-08-13",
+      "2026-08-14",
+      "2026-08-17",
+      "2026-08-18",
+      "2026-08-19",
+      "2026-08-20",
+      "2026-08-21",
+      "2026-08-24",
+      "2026-08-25",
+      "2026-08-26",
+      "2026-08-27",
+      "2026-08-28",
+      "2026-08-31",
+      "2026-09-01",
+      "2026-09-02",
+      "2026-09-03",
+      "2026-09-04",
+      "2026-09-07"
+    ],
+    "held_out_dates": [
+      "2026-09-08",
+      "2026-09-09",
+      "2026-09-10",
+      "2026-09-11",
+      "2026-09-14",
+      "2026-09-15",
+      "2026-09-16",
+      "2026-09-17",
+      "2026-09-18",
+      "2026-09-21",
+      "2026-09-22",
+      "2026-09-23",
+      "2026-09-24",
+      "2026-09-25",
+      "2026-09-28",
+      "2026-09-29",
+      "2026-09-30",
+      "2026-10-01",
+      "2026-10-02",
+      "2026-10-05",
+      "2026-10-06"
+    ],
+    "split_method": "chronological_whole_IST_session_date"
+  },
+  "method": {
+    "target": "net_return_pct",
+    "features": [
+      "entry_minute_of_day",
+      "prior_entries_60m",
+      "position_value_inr",
+      "prior_completed_loss_streak",
+      "holding_minutes"
+    ],
+    "tree": "constrained shallow regression tree",
+    "provisional_settings": {
+      "max_depth": 3,
+      "min_leaf": 18
+    }
+  },
+  "findings": [
+    {
+      "conditions": [
+        {
+          "feature": "position_value_inr",
+          "operator": "<=",
+          "threshold": 30000.0
+        },
+        {
+          "feature": "prior_completed_loss_streak",
+          "operator": "<=",
+          "threshold": 1
+        },
+        {
+          "feature": "entry_minute_of_day",
+          "operator": "<=",
+          "threshold": 805.0
+        }
+      ],
+      "discovery": {
+        "matched_count": 408,
+        "nonmatched_count": 424,
+        "represented_sessions": 49,
+        "matched_mean_return_pct": 0.031243709150326798,
+        "nonmatched_mean_return_pct": -0.008419135220125787,
+        "return_difference_percentage_points": 0.03966284437045259,
+        "matched_mean_net_pnl_inr": 3.7852696078431376,
+        "nonmatched_mean_net_pnl_inr": 9.877806603773584,
+        "net_pnl_difference_inr": -6.0925369959304465,
+        "uncertainty": {
+          "status": "provisional_session_bootstrap",
+          "method": "PENDING O-05 settings: 200 resamples, percentile interval",
+          "return_difference_95pct_interval": [
+            -0.024478238998539306,
+            0.09775351480582525
+          ]
+        }
+      },
+      "held_out": {
+        "matched_count": 179,
+        "nonmatched_count": 177,
+        "represented_sessions": 21,
+        "matched_mean_return_pct": 0.03861564245810056,
+        "nonmatched_mean_return_pct": 0.026630885122410547,
+        "return_difference_percentage_points": 0.011984757335690016,
+        "matched_mean_net_pnl_inr": 2.799832402234636,
+        "nonmatched_mean_net_pnl_inr": 8.193785310734462,
+        "net_pnl_difference_inr": -5.393952908499826,
+        "uncertainty": {
+          "status": "provisional_session_bootstrap",
+          "method": "PENDING O-05 settings: 200 resamples, percentile interval",
+          "return_difference_95pct_interval": [
+            -0.060771191684795736,
+            0.1000335084093212
+          ]
+        }
+      },
+      "direction_consistency": "consistent",
+      "evidence_status": "exploratory_provisional; qualification_criteria_pending_O-05"
+    },
+    {
+      "conditions": [
+        {
+          "feature": "position_value_inr",
+          "operator": "<=",
+          "threshold": 30000.0
+        },
+        {
+          "feature": "prior_completed_loss_streak",
+          "operator": "<=",
+          "threshold": 1
+        },
+        {
+          "feature": "entry_minute_of_day",
+          "operator": ">",
+          "threshold": 805.0
+        }
+      ],
+      "discovery": {
+        "matched_count": 128,
+        "nonmatched_count": 704,
+        "represented_sessions": 46,
+        "matched_mean_return_pct": -0.03399244791666667,
+        "nonmatched_mean_return_pct": 0.01921697916666667,
+        "return_difference_percentage_points": -0.05320942708333334,
+        "matched_mean_net_pnl_inr": -6.137421875000001,
+        "nonmatched_mean_net_pnl_inr": 9.258764204545455,
+        "net_pnl_difference_inr": -15.396186079545457,
+        "uncertainty": {
+          "status": "provisional_session_bootstrap",
+          "method": "PENDING O-05 settings: 200 resamples, percentile interval",
+          "return_difference_95pct_interval": [
+            -0.1410406106442577,
+            0.03660486603163993
+          ]
+        }
+      },
+      "held_out": {
+        "matched_count": 52,
+        "nonmatched_count": 304,
+        "represented_sessions": 17,
+        "matched_mean_return_pct": 0.055873397435897434,
+        "nonmatched_mean_return_pct": 0.028685690789473684,
+        "return_difference_percentage_points": 0.02718770664642375,
+        "matched_mean_net_pnl_inr": 9.647884615384616,
+        "nonmatched_mean_net_pnl_inr": 4.769013157894737,
+        "net_pnl_difference_inr": 4.878871457489879,
+        "uncertainty": {
+          "status": "provisional_session_bootstrap",
+          "method": "PENDING O-05 settings: 200 resamples, percentile interval",
+          "return_difference_95pct_interval": [
+            -0.14218784414013091,
+            0.1871548053246104
+          ]
+        }
+      },
+      "direction_consistency": "inconsistent",
+      "evidence_status": "exploratory_provisional; qualification_criteria_pending_O-05"
+    },
+    {
+      "conditions": [
+        {
+          "feature": "position_value_inr",
+          "operator": "<=",
+          "threshold": 30000.0
+        },
+        {
+          "feature": "prior_completed_loss_streak",
+          "operator": ">",
+          "threshold": 1
+        },
+        {
+          "feature": "entry_minute_of_day",
+          "operator": "<=",
+          "threshold": 663.0
+        }
+      ],
+      "discovery": {
+        "matched_count": 61,
+        "nonmatched_count": 771,
+        "represented_sessions": 25,
+        "matched_mean_return_pct": 0.0025713114754098315,
+        "nonmatched_mean_return_pct": 0.011700220492866408,
+        "return_difference_percentage_points": -0.009128909017456577,
+        "matched_mean_net_pnl_inr": 2.4122950819672124,
+        "nonmatched_mean_net_pnl_inr": 7.2443968871595334,
+        "net_pnl_difference_inr": -4.8321018051923215,
+        "uncertainty": {
+          "status": "provisional_session_bootstrap",
+          "method": "PENDING O-05 settings: 200 resamples, percentile interval",
+          "return_difference_95pct_interval": [
+            -0.13450118164190752,
+            0.11962800196160853
+          ]
+        }
+      },
+      "held_out": {
+        "matched_count": 21,
+        "nonmatched_count": 335,
+        "represented_sessions": 6,
+        "matched_mean_return_pct": -0.09957460317460318,
+        "nonmatched_mean_return_pct": 0.040946069651741294,
+        "return_difference_percentage_points": -0.14052067282634448,
+        "matched_mean_net_pnl_inr": -31.91190476190476,
+        "nonmatched_mean_net_pnl_inr": 7.825731343283581,
+        "net_pnl_difference_inr": -39.73763610518834,
+        "uncertainty": {
+          "status": "provisional_session_bootstrap",
+          "method": "PENDING O-05 settings: 200 resamples, percentile interval",
+          "return_difference_95pct_interval": [
+            -0.362001239630798,
+            0.10039443345422575
+          ]
+        }
+      },
+      "direction_consistency": "consistent",
+      "evidence_status": "exploratory_provisional; qualification_criteria_pending_O-05"
+    },
+    {
+      "conditions": [
+        {
+          "feature": "position_value_inr",
+          "operator": "<=",
+          "threshold": 30000.0
+        },
+        {
+          "feature": "prior_completed_loss_streak",
+          "operator": ">",
+          "threshold": 1
+        },
+        {
+          "feature": "entry_minute_of_day",
+          "operator": ">",
+          "threshold": 663.0
+        }
+      ],
+      "discovery": {
+        "matched_count": 119,
+        "nonmatched_count": 713,
+        "represented_sessions": 35,
+        "matched_mean_return_pct": -0.12120882352941176,
+        "nonmatched_mean_return_pct": 0.033101781206171105,
+        "return_difference_percentage_points": -0.15431060473558286,
+        "matched_mean_net_pnl_inr": -22.66831932773109,
+        "nonmatched_mean_net_pnl_inr": 11.823436185133241,
+        "net_pnl_difference_inr": -34.49175551286433,
+        "uncertainty": {
+          "status": "provisional_session_bootstrap",
+          "method": "PENDING O-05 settings: 200 resamples, percentile interval",
+          "return_difference_95pct_interval": [
+            -0.2324887723279956,
+            -0.06460339572028169
+          ]
+        }
+      },
+      "held_out": {
+        "matched_count": 56,
+        "nonmatched_count": 300,
+        "represented_sessions": 15,
+        "matched_mean_return_pct": 0.008264583333333334,
+        "nonmatched_mean_return_pct": 0.03721016666666667,
+        "return_difference_percentage_points": -0.028945583333333337,
+        "matched_mean_net_pnl_inr": -1.7766071428571433,
+        "nonmatched_mean_net_pnl_inr": 6.836533333333334,
+        "net_pnl_difference_inr": -8.613140476190477,
+        "uncertainty": {
+          "status": "provisional_session_bootstrap",
+          "method": "PENDING O-05 settings: 200 resamples, percentile interval",
+          "return_difference_95pct_interval": [
+            -0.15086994973776224,
+            0.06053287427133015
+          ]
+        }
+      },
+      "direction_consistency": "consistent",
+      "evidence_status": "exploratory_provisional; qualification_criteria_pending_O-05"
+    },
+    {
+      "conditions": [
+        {
+          "feature": "position_value_inr",
+          "operator": ">",
+          "threshold": 30000.0
+        },
+        {
+          "feature": "entry_minute_of_day",
+          "operator": "<=",
+          "threshold": 609.0
+        }
+      ],
+      "discovery": {
+        "matched_count": 20,
+        "nonmatched_count": 812,
+        "represented_sessions": 17,
+        "matched_mean_return_pct": 0.28852,
+        "nonmatched_mean_return_pct": 0.004196206896551724,
+        "return_difference_percentage_points": 0.2843237931034483,
+        "matched_mean_net_pnl_inr": 144.26,
+        "nonmatched_mean_net_pnl_inr": 3.506625615763547,
+        "net_pnl_difference_inr": 140.75337438423645,
+        "uncertainty": {
+          "status": "provisional_session_bootstrap",
+          "method": "PENDING O-05 settings: 200 resamples, percentile interval",
+          "return_difference_95pct_interval": [
+            0.0793986585015999,
+            0.4962910933660934
+          ]
+        }
+      },
+      "held_out": {
+        "matched_count": 13,
+        "nonmatched_count": 343,
+        "represented_sessions": 9,
+        "matched_mean_return_pct": 0.27754769230769233,
+        "nonmatched_mean_return_pct": 0.023375354713313895,
+        "return_difference_percentage_points": 0.2541723375943784,
+        "matched_mean_net_pnl_inr": 138.77384615384614,
+        "nonmatched_mean_net_pnl_inr": 0.42976676384839607,
+        "net_pnl_difference_inr": 138.34407938999775,
+        "uncertainty": {
+          "status": "provisional_session_bootstrap",
+          "method": "PENDING O-05 settings: 200 resamples, percentile interval",
+          "return_difference_95pct_interval": [
+            0.025396651117589895,
+            0.5171709074120708
+          ]
+        }
+      },
+      "direction_consistency": "consistent",
+      "evidence_status": "exploratory_provisional; qualification_criteria_pending_O-05"
+    },
+    {
+      "conditions": [
+        {
+          "feature": "position_value_inr",
+          "operator": ">",
+          "threshold": 30000.0
+        },
+        {
+          "feature": "entry_minute_of_day",
+          "operator": ">",
+          "threshold": 609.0
+        },
+        {
+          "feature": "prior_entries_60m",
+          "operator": "<=",
+          "threshold": 3
+        }
+      ],
+      "discovery": {
+        "matched_count": 67,
+        "nonmatched_count": 765,
+        "represented_sessions": 43,
+        "matched_mean_return_pct": 0.039134626865671644,
+        "nonmatched_mean_return_pct": 0.00856954248366013,
+        "return_difference_percentage_points": 0.030565084382011512,
+        "matched_mean_net_pnl_inr": 19.56731343283582,
+        "nonmatched_mean_net_pnl_inr": 5.7798300653594765,
+        "net_pnl_difference_inr": 13.787483367476344,
+        "uncertainty": {
+          "status": "provisional_session_bootstrap",
+          "method": "PENDING O-05 settings: 200 resamples, percentile interval",
+          "return_difference_95pct_interval": [
+            -0.060636509628302734,
+            0.14567190936147184
+          ]
+        }
+      },
+      "held_out": {
+        "matched_count": 27,
+        "nonmatched_count": 329,
+        "represented_sessions": 16,
+        "matched_mean_return_pct": 0.02371185185185185,
+        "nonmatched_mean_return_pct": 0.033391023302938194,
+        "return_difference_percentage_points": -0.009679171451086346,
+        "matched_mean_net_pnl_inr": 11.855925925925927,
+        "nonmatched_mean_net_pnl_inr": 4.95854103343465,
+        "net_pnl_difference_inr": 6.897384892491277,
+        "uncertainty": {
+          "status": "provisional_session_bootstrap",
+          "method": "PENDING O-05 settings: 200 resamples, percentile interval",
+          "return_difference_95pct_interval": [
+            -0.2119066116027532,
+            0.21303470303030303
+          ]
+        }
+      },
+      "direction_consistency": "inconsistent",
+      "evidence_status": "exploratory_provisional; qualification_criteria_pending_O-05"
+    },
+    {
+      "conditions": [
+        {
+          "feature": "position_value_inr",
+          "operator": ">",
+          "threshold": 30000.0
+        },
+        {
+          "feature": "entry_minute_of_day",
+          "operator": ">",
+          "threshold": 609.0
+        },
+        {
+          "feature": "prior_entries_60m",
+          "operator": ">",
+          "threshold": 3
+        }
+      ],
+      "discovery": {
+        "matched_count": 29,
+        "nonmatched_count": 803,
+        "represented_sessions": 22,
+        "matched_mean_return_pct": 0.22951379310344827,
+        "nonmatched_mean_return_pct": 0.0031404981320049814,
+        "return_difference_percentage_points": 0.2263732949714433,
+        "matched_mean_net_pnl_inr": 114.75689655172415,
+        "nonmatched_mean_net_pnl_inr": 2.994557907845579,
+        "net_pnl_difference_inr": 111.76233864387858,
+        "uncertainty": {
+          "status": "provisional_session_bootstrap",
+          "method": "PENDING O-05 settings: 200 resamples, percentile interval",
+          "return_difference_95pct_interval": [
+            0.04705284756541395,
+            0.4362752850360534
+          ]
+        }
+      },
+      "held_out": {
+        "matched_count": 8,
+        "nonmatched_count": 348,
+        "represented_sessions": 6,
+        "matched_mean_return_pct": -0.10148,
+        "nonmatched_mean_return_pct": 0.035740536398467436,
+        "return_difference_percentage_points": -0.13722053639846743,
+        "matched_mean_net_pnl_inr": -50.74,
+        "nonmatched_mean_net_pnl_inr": 6.774109195402298,
+        "net_pnl_difference_inr": -57.5141091954023,
+        "uncertainty": {
+          "status": "provisional_session_bootstrap",
+          "method": "PENDING O-05 settings: 200 resamples, percentile interval",
+          "return_difference_95pct_interval": [
+            -0.31569336257309943,
+            0.02466279419813902
+          ]
+        }
+      },
+      "direction_consistency": "inconsistent",
+      "evidence_status": "exploratory_provisional; qualification_criteria_pending_O-05"
+    }
+  ],
+  "result_status": "qualification_criteria_pending",
+  "data_quality": {
+    "total_rows": 1188,
+    "valid_rows": 1188,
+    "rejected_rows": 0,
+    "timestamp_convention": "+05:30",
+    "feature_contract_version": "O-01/O-03 approved"
+  }
+}

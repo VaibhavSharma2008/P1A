@@ -1,0 +1,6 @@
+* text=auto
+*.py text eol=lf
+# Preserve the exact pre-handoff UI and scored artifact bytes across platforms.
+dashboard.py -text
+evaluation_v04/** -text
+data/*.csv -text

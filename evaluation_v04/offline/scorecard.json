@@ -1,0 +1,99 @@
+{
+  "seeds": {
+    "injected": 2026112801,
+    "null": 2026112802
+  },
+  "disclosure": "Synthetic-only retrospective associations cannot establish causation. Holding duration is observed after close. Nominal 95% intervals are unadjusted for multiple comparisons. False discoveries are possible and cross-day dependence may persist. No trading advice.",
+  "lineage": "Fresh seeded histories from the original 70-session generator. Earlier seeds 811 and 912 had inspected holdouts.",
+  "injected": {
+    "sha256": "eb497f4b9ef7d7a5d72af2e4850baa88a5ebff91383a1347c159531237e62ae9",
+    "eligible": 7,
+    "audited": 3,
+    "supported": 1,
+    "result_status": "patterns_reported"
+  },
+  "injections": {
+    "late_frequency": {
+      "direction": -1,
+      "held_out_trades": 33,
+      "held_out_dates": 13,
+      "adequate": true,
+      "recovered": false,
+      "comparisons": [
+        {
+          "rule_id": "RLRR",
+          "tp": 0,
+          "fp": 50,
+          "fn": 33,
+          "f1": 0.0,
+          "correct_direction": false,
+          "recovered": false
+        },
+        {
+          "rule_id": "RRRL",
+          "tp": 14,
+          "fp": 0,
+          "fn": 19,
+          "f1": 0.5957446808510638,
+          "correct_direction": true,
+          "recovered": false
+        },
+        {
+          "rule_id": "RRRR",
+          "tp": 16,
+          "fp": 0,
+          "fn": 17,
+          "f1": 0.6530612244897959,
+          "correct_direction": true,
+          "recovered": false
+        }
+      ]
+    },
+    "streak_holding": {
+      "direction": 1,
+      "held_out_trades": 24,
+      "held_out_dates": 12,
+      "adequate": false,
+      "recovered": false,
+      "comparisons": [
+        {
+          "rule_id": "RLRR",
+          "tp": 20,
+          "fp": 30,
+          "fn": 4,
+          "f1": 0.5405405405405406,
+          "correct_direction": true,
+          "recovered": false
+        },
+        {
+          "rule_id": "RRRL",
+          "tp": 0,
+          "fp": 14,
+          "fn": 24,
+          "f1": 0.0,
+          "correct_direction": false,
+          "recovered": false
+        },
+        {
+          "rule_id": "RRRR",
+          "tp": 2,
+          "fp": 14,
+          "fn": 22,
+          "f1": 0.1,
+          "correct_direction": false,
+          "recovered": false
+        }
+      ]
+    }
+  },
+  "null": {
+    "sha256": "fdbf99109091496f9100fbd3a4f43c0304c0baccd2b393a0defd602911927d47",
+    "eligible": 6,
+    "audited": 3,
+    "supported": 0,
+    "result_status": "no_sufficiently_supported_pattern"
+  },
+  "fixture_pass": true,
+  "recovery_pass": false,
+  "null_pass": true
+}

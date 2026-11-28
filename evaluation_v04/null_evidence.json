@@ -1,0 +1,365 @@
+{
+  "split_metadata": {
+    "discovery_dates": [
+      "2026-07-01",
+      "2026-07-02",
+      "2026-07-03",
+      "2026-07-06",
+      "2026-07-07",
+      "2026-07-08",
+      "2026-07-09",
+      "2026-07-10",
+      "2026-07-13",
+      "2026-07-14",
+      "2026-07-15",
+      "2026-07-16",
+      "2026-07-17",
+      "2026-07-20",
+      "2026-07-21",
+      "2026-07-22",
+      "2026-07-23",
+      "2026-07-24",
+      "2026-07-27",
+      "2026-07-28",
+      "2026-07-29",
+      "2026-07-30",
+      "2026-07-31",
+      "2026-08-03",
+      "2026-08-04",
+      "2026-08-05",
+      "2026-08-06",
+      "2026-08-07",
+      "2026-08-10",
+      "2026-08-11",
+      "2026-08-12",
+      "2026-08-13",
+      "2026-08-14",
+      "2026-08-17",
+      "2026-08-18",
+      "2026-08-19",
+      "2026-08-20",
+      "2026-08-21",
+      "2026-08-24",
+      "2026-08-25",
+      "2026-08-26",
+      "2026-08-27",
+      "2026-08-28",
+      "2026-08-31",
+      "2026-09-01",
+      "2026-09-02",
+      "2026-09-03",
+      "2026-09-04",
+      "2026-09-07"
+    ],
+    "held_out_dates": [
+      "2026-09-08",
+      "2026-09-09",
+      "2026-09-10",
+      "2026-09-11",
+      "2026-09-14",
+      "2026-09-15",
+      "2026-09-16",
+      "2026-09-17",
+      "2026-09-18",
+      "2026-09-21",
+      "2026-09-22",
+      "2026-09-23",
+      "2026-09-24",
+      "2026-09-25",
+      "2026-09-28",
+      "2026-09-29",
+      "2026-09-30",
+      "2026-10-01",
+      "2026-10-02",
+      "2026-10-05",
+      "2026-10-06"
+    ],
+    "split_method": "chronological_whole_IST_session_date",
+    "discovery_trades": 827,
+    "held_out_trades": 342
+  },
+  "disclosure": "Synthetic-only retrospective associations cannot establish causation. Holding duration is observed after close. Nominal 95% intervals are unadjusted for multiple comparisons. False discoveries are possible and cross-day dependence may persist. No trading advice.",
+  "method": {
+    "tree": "shallow regression tree",
+    "features": [
+      "entry_minute_of_day",
+      "prior_entries_60m",
+      "position_value_inr",
+      "prior_completed_loss_streak",
+      "holding_minutes"
+    ],
+    "target": "net_return_pct",
+    "policy": {
+      "version": "v0.4 section 6.3",
+      "max_depth": 3,
+      "min_leaf": "max(30, ceil(0.05*N_d))",
+      "max_audited": 3,
+      "distinct_features_min": 2,
+      "discovery": {
+        "matched_count": 40,
+        "nonmatched_count": 40,
+        "total_sessions": 20,
+        "matched_sessions": 8,
+        "nonmatched_sessions": 8
+      },
+      "held_out": {
+        "matched_count": 25,
+        "nonmatched_count": 40,
+        "total_sessions": 15,
+        "matched_sessions": 6,
+        "nonmatched_sessions": 6
+      },
+      "score": "abs(delta_pp)*sqrt(n_S*n_C/(n_S+n_C))/sample_sd",
+      "tie_break": "fewer predicates, then lexicographic path ID",
+      "bootstrap_reps": 1000,
+      "valid_min": 950,
+      "percentiles": [
+        2.5,
+        97.5
+      ],
+      "magnitude_sd_factor": 0.2,
+      "tentative_group_min": 10
+    },
+    "min_leaf": 42,
+    "discovery_sample_sd_pct": 0.5588731516351473,
+    "held_out_effect_floor_pp": 0.11177463032702946
+  },
+  "eligible_count": 6,
+  "screen_rejections": [],
+  "supported_count": 0,
+  "findings": [
+    {
+      "rule_id": "RLRL",
+      "discovery_rank": 1,
+      "screening_score": 3.291628577754789,
+      "conditions": [
+        {
+          "feature": "prior_entries_60m",
+          "operator": "<=",
+          "threshold": 4
+        },
+        {
+          "feature": "prior_entries_60m",
+          "operator": ">",
+          "threshold": 2
+        },
+        {
+          "feature": "holding_minutes",
+          "operator": "<=",
+          "threshold": 80.0
+        }
+      ],
+      "discovery": {
+        "total_sessions": 49,
+        "matched_count": 211,
+        "matched_sessions": 48,
+        "matched_mean_return_pct": 0.15594124802527648,
+        "matched_mean_net_pnl_inr": 30.75876777251185,
+        "nonmatched_count": 616,
+        "nonmatched_sessions": 49,
+        "nonmatched_mean_return_pct": 0.009202353896103896,
+        "nonmatched_mean_net_pnl_inr": 0.8945129870129866,
+        "return_difference_percentage_points": 0.14673889412917257,
+        "net_pnl_difference_inr": 29.86425478549886,
+        "uncertainty": {
+          "seed": 1,
+          "repetitions": 1000,
+          "valid_resamples": 1000,
+          "method": "nominal 95% unadjusted whole-session percentile bootstrap",
+          "status": "estimable",
+          "interval_pp": [
+            0.07212923570304747,
+            0.22132041830164004
+          ]
+        }
+      },
+      "held_out": {
+        "total_sessions": 21,
+        "matched_count": 91,
+        "matched_sessions": 20,
+        "matched_mean_return_pct": -0.06441897435897435,
+        "matched_mean_net_pnl_inr": -9.956373626373628,
+        "nonmatched_count": 251,
+        "nonmatched_sessions": 21,
+        "nonmatched_mean_return_pct": 0.020917131474103588,
+        "nonmatched_mean_net_pnl_inr": 10.320079681274901,
+        "return_difference_percentage_points": -0.08533610583307794,
+        "net_pnl_difference_inr": -20.27645330764853,
+        "uncertainty": {
+          "seed": 1001,
+          "repetitions": 1000,
+          "valid_resamples": 1000,
+          "method": "nominal 95% unadjusted whole-session percentile bootstrap",
+          "status": "estimable",
+          "interval_pp": [
+            -0.22746479059756827,
+            0.07472875406559186
+          ]
+        }
+      },
+      "direction_consistency": "inconsistent",
+      "evidence_status": "not_supported",
+      "failed_gates": [
+        "nonzero_directions_do_not_match",
+        "held_out_magnitude",
+        "interval_includes_zero"
+      ]
+    },
+    {
+      "rule_id": "RLLL",
+      "discovery_rank": 2,
+      "screening_score": 2.6202798818436346,
+      "conditions": [
+        {
+          "feature": "prior_entries_60m",
+          "operator": "<=",
+          "threshold": 4
+        },
+        {
+          "feature": "prior_entries_60m",
+          "operator": "<=",
+          "threshold": 2
+        },
+        {
+          "feature": "holding_minutes",
+          "operator": "<=",
+          "threshold": 57.0
+        }
+      ],
+      "discovery": {
+        "total_sessions": 49,
+        "matched_count": 230,
+        "matched_sessions": 49,
+        "matched_mean_return_pct": -0.03539991304347826,
+        "matched_mean_net_pnl_inr": -7.494086956521739,
+        "nonmatched_count": 597,
+        "nonmatched_sessions": 49,
+        "nonmatched_mean_return_pct": 0.07824829704075935,
+        "nonmatched_mean_net_pnl_inr": 14.681340033500838,
+        "return_difference_percentage_points": -0.11364821008423762,
+        "net_pnl_difference_inr": -22.17542699002258,
+        "uncertainty": {
+          "seed": 2,
+          "repetitions": 1000,
+          "valid_resamples": 1000,
+          "method": "nominal 95% unadjusted whole-session percentile bootstrap",
+          "status": "estimable",
+          "interval_pp": [
+            -0.2063243513933667,
+            -0.011587258284003636
+          ]
+        }
+      },
+      "held_out": {
+        "total_sessions": 21,
+        "matched_count": 110,
+        "matched_sessions": 21,
+        "matched_mean_return_pct": 0.023063787878787878,
+        "matched_mean_net_pnl_inr": 15.660363636363638,
+        "nonmatched_count": 232,
+        "nonmatched_sessions": 21,
+        "nonmatched_mean_return_pct": -0.0135730316091954,
+        "nonmatched_mean_net_pnl_inr": -0.16521551724137945,
+        "return_difference_percentage_points": 0.03663681948798328,
+        "net_pnl_difference_inr": 15.825579153605018,
+        "uncertainty": {
+          "seed": 1002,
+          "repetitions": 1000,
+          "valid_resamples": 1000,
+          "method": "nominal 95% unadjusted whole-session percentile bootstrap",
+          "status": "estimable",
+          "interval_pp": [
+            -0.12698854352496664,
+            0.19424564042366949
+          ]
+        }
+      },
+      "direction_consistency": "inconsistent",
+      "evidence_status": "not_supported",
+      "failed_gates": [
+        "nonzero_directions_do_not_match",
+        "held_out_magnitude",
+        "interval_includes_zero"
+      ]
+    },
+    {
+      "rule_id": "RRR",
+      "discovery_rank": 3,
+      "screening_score": 2.2839264229781064,
+      "conditions": [
+        {
+          "feature": "prior_entries_60m",
+          "operator": ">",
+          "threshold": 4
+        },
+        {
+          "feature": "entry_minute_of_day",
+          "operator": ">",
+          "threshold": 697.0
+        }
+      ],
+      "discovery": {
+        "total_sessions": 49,
+        "matched_count": 69,
+        "matched_sessions": 28,
+        "matched_mean_return_pct": -0.10047236714975845,
+        "matched_mean_net_pnl_inr": -28.042463768115944,
+        "nonmatched_count": 758,
+        "nonmatched_sessions": 49,
+        "nonmatched_mean_return_pct": 0.06003277924362357,
+        "nonmatched_mean_net_pnl_inr": 11.841754617414248,
+        "return_difference_percentage_points": -0.160505146393382,
+        "net_pnl_difference_inr": -39.88421838553019,
+        "uncertainty": {
+          "seed": 3,
+          "repetitions": 1000,
+          "valid_resamples": 1000,
+          "method": "nominal 95% unadjusted whole-session percentile bootstrap",
+          "status": "estimable",
+          "interval_pp": [
+            -0.3021502556564372,
+            -0.02889516332756867
+          ]
+        }
+      },
+      "held_out": {
+        "total_sessions": 21,
+        "matched_count": 20,
+        "matched_sessions": 9,
+        "matched_mean_return_pct": -0.11281583333333334,
+        "matched_mean_net_pnl_inr": -7.6165,
+        "nonmatched_count": 322,
+        "nonmatched_sessions": 21,
+        "nonmatched_mean_return_pct": 0.005106801242236027,
+        "nonmatched_mean_net_pnl_inr": 5.703850931677019,
+        "return_difference_percentage_points": -0.11792263457556937,
+        "net_pnl_difference_inr": -13.32035093167702,
+        "uncertainty": {
+          "seed": 1003,
+          "repetitions": 1000,
+          "valid_resamples": 1000,
+          "method": "nominal 95% unadjusted whole-session percentile bootstrap",
+          "status": "estimable",
+          "interval_pp": [
+            -0.3289929393205616,
+            0.09403994579004304
+          ]
+        }
+      },
+      "direction_consistency": "consistent",
+      "evidence_status": "tentative",
+      "failed_gates": [
+        "held_out_matched_count_below_25",
+        "interval_includes_zero"
+      ]
+    }
+  ],
+  "result_status": "no_sufficiently_supported_pattern",
+  "data_quality": {
+    "total_rows": 1169,
+    "valid_rows": 1169,
+    "rejected_rows": 0,
+    "timestamp_convention": "+05:30",
+    "feature_contract_version": "O-01/O-03 approved"
+  }
+}
