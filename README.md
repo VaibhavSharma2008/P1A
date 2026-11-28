@@ -14,7 +14,13 @@ python -m venv .venv
 
 Select a scored synthetic fixture or upload a standardized six-column CSV. Select **Analyze** to audit the frozen rules, choose a rule to inspect its partition comparisons, then select **Generate report**. Input changes clear prior findings and reports. Each analysis receives a fresh run ID. File processing and bootstrap calculations run locally.
 
-The release baseline serves a deterministic report labeled **not AI-generated** and requires no credentials. Master v0.8 assigns future UI work to Antigravity on an isolated branch or worktree from this baseline. Codex owns the backend interface and report verification. Live Gemini reporting awaits a separate integration and verification of project-specific zero-cost model access. The release app makes no provider calls.
+The report defaults to **Rule-based report · offline fallback · not AI-generated**. Only the two frozen synthetic CSV fingerprints are eligible for optional server-side Gemini reporting. The existing Generate report button invokes the adapter once per click. Other uploads stay local.
+
+For a future authorized free-tier smoke test, privately configure the server environment with `GEMINI_API_KEY`. The allowlisted default for `P1A_GEMINI_MODEL` is `gemini-3.5-flash-lite`. Verify the key's actual project has no billing risk, free quota and structured output access before setting `P1A_GEMINI_FREE_TIER_VERIFIED=1`. Set `P1A_GEMINI_LIVE_AUTHORIZED=1` only for the separately approved request. In that environment the following command invokes the report once on the null fixture and prints only its verification outcome. Remove the authorization setting immediately afterward. An SDK timeout or rejection produces the offline report without retry.
+
+```powershell
+python -c "from pathlib import Path; from p1a.interface import prepare,execute; from p1a.report import generate_report; print(generate_report(execute(*prepare(Path('evaluation_v04/null_patterns.csv').read_bytes())))[2])"
+```
 
 ## Run tests and offline evaluation
 

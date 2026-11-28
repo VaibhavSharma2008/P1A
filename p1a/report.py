@@ -1,6 +1,7 @@
 """Reporting has no access to trades, fixture metadata or offline scoring."""
 from copy import deepcopy
 
+from .gemini import configured_provider
 from .interface import NO_MESSAGE, validate
 
 FALLBACK = "Rule-based report · offline fallback · not AI-generated"
@@ -79,12 +80,14 @@ def obj(**fields):
 
 
 def generate_report(result, request=None, *, model_id=None):
-    """The release UI has no live transport. Keep the evidence verifier independently testable."""
+    """Validate evidence before selecting the explicitly enabled transport."""
     p = packet(result)
     sections = layout(p)
     required = dict(run_id=p["run_id"], sections=sections, disclosures_included=p["disclosures"])
     base = dict(**required, generator="deterministic_fallback", model_id=None,
                 verification_status="passed", failure_reason=None)
+    if request is None and model_id is None:
+        request, model_id = configured_provider(result["dataset_id"])
     if request is None or not model_id:
         return p, base, "unavailable"
     # Closed vocabulary prevents unsupported causal, quantitative or advisory free text.
