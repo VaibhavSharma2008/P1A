@@ -83,7 +83,9 @@ def effects(candidates, forest):
             data.append(dict(rule=c["rule_id"], value=v, lower=ci["lower_pp"], upper=ci["upper_pp"]))
     if data:
         base = source(data).encode(y=alt.Y("rule:N", title=None, sort=[c["rule_id"] for c in candidates]),
-                                  tooltip=["rule:N", "value:Q", "lower:Q", "upper:Q"])
+                                  tooltip=["rule:N", alt.Tooltip("value:Q", title="Difference (pp)", format="+.3f"),
+                                           alt.Tooltip("lower:Q", title="Lower CI (pp)", format="+.3f"),
+                                           alt.Tooltip("upper:Q", title="Upper CI (pp)", format="+.3f")])
         x = alt.X("value:Q", title="Mean return difference (pp)", scale=alt.Scale(zero=True))
         zero = source([dict(zero=0)]).mark_rule(color="#b6aabb").encode(x="zero:Q")
         if forest:
@@ -113,7 +115,10 @@ def heatmap(discovery):
                              mean=avg, label=f"{avg:+.2f}%" if v else "—", count=f"n = {len(v)}"))
     base = source(data).encode(x=alt.X("entries:O", title="Prior entries in 60 minutes"),
                                y=alt.Y("streak:O", title="Prior completed loss streak"),
-                               tooltip=["streak:N", "entries:N", "mean:Q", "count:N"])
+                               tooltip=[alt.Tooltip("streak:N", title="Prior loss streak"),
+                                        alt.Tooltip("entries:N", title="Prior entries (60 min)"),
+                                        alt.Tooltip("label:N", title="Mean net return"),
+                                        alt.Tooltip("count:N", title="Sample size")])
     peak = max(abs(cell["mean"] or 0) for cell in data) or 1
     tiles = base.mark_rect(stroke="#201c28", strokeWidth=3).encode(color=alt.condition(
         "isValid(datum.mean)", alt.Color("mean:Q", scale=alt.Scale(domain=[-peak,0,peak],
