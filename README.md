@@ -73,4 +73,4 @@ The offline scorecard compares every audited rule to each true held-out subgroup
 
 ## Hosted preview
 
-Community Cloud preview source: `integration/berry-release`. Entrypoint: `dashboard.py`. The verified local release environment uses Python 3.12 and the root `requirements.txt`. Leave Secrets empty for the offline demo. The included Codespaces devcontainer specifies Python 3.11 and separate preview startup flags. Use the local setup above to reproduce the tested configuration.
+Community Cloud preview source: `integration/berry-release`. Entrypoint: `dashboard.py`. The verified local release environment uses Python 3.12 and the root `requirements.txt`. Leave Secrets empty for the offline demo. The Codespaces configuration also selects Python 3.12 and installs the root requirements.
