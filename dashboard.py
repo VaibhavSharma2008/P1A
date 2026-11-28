@@ -188,8 +188,9 @@ def findings(r: dict) -> None:
             f"policy `{method['policy_version']}`\n"
             "- **Separate archived O-09 QA context (offline artifact, not part of this run):** "
             "On the frozen v0.4 evaluation pair, the injected fixture recorded **0 of 2** injected associations recovered "
-            "at F1 >= 0.60 despite 1 rule qualifying as `held_out_supported` (due to a within-day vs. cross-day streak mismatch), "
-            "while the predeclared return-null fixture passed with **0** `held_out_supported` rules."
+            "under the full rubric. The supported rule had F1 0.541. A different rule reached F1 0.653 "
+            "with 16 held-out matches, below the required 25. "
+            "The predeclared return-null fixture passed with **0** `held_out_supported` rules."
         )
 
     st.header("4 · Candidates in frozen discovery-rank order")
