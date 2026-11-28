@@ -47,13 +47,13 @@ def build_partition_comparison_chart(candidate: dict) -> dict | None:
                         "field": "MeanReturnPct",
                         "type": "quantitative",
                         "title": "Mean net return (%)",
-                        "axis": {"gridColor": "#e2e8f0", "titleFontSize": 12},
+                        "axis": {"gridColor": "#393243", "titleFontSize": 12},
                     },
                     "color": {
                         "field": "Group",
                         "type": "nominal",
                         "sort": ["Matching", "Complement"],
-                        "scale": {"domain": ["Matching", "Complement"], "range": ["#0f766e", "#64748b"]},
+                        "scale": {"domain": ["Matching", "Complement"], "range": ["#C23E73", "#ae99d3"]},
                         "legend": {"title": "Subgroup", "orient": "top"},
                     },
                     "tooltip": [
@@ -81,7 +81,7 @@ def build_heldout_ci_chart(candidate: dict) -> dict | None:
     pad = span * 0.18
     domain_min = min(0.0, low, delta) - pad
     domain_max = max(0.0, high, delta) + pad
-    accent = "#0f766e" if candidate["evidence"]["ci_excludes_zero"] else "#b45309"
+    accent = "#C23E73" if candidate["evidence"]["ci_excludes_zero"] else "#ae99d3"
     datum = {
         "low": low,
         "high": high,
