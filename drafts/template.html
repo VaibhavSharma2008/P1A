@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>P1A · Behaviour diagnostics</title>
+<style>
+*{box-sizing:border-box}body{--bg:#100f18;--card:#1a1824;--edge:#363143;--main:#ec88ab;--a:#52366F;--b:#C23E73;--low:#1D356D;--high:#86396E;--muted:#b9b3c7;--radius:12px;background:var(--bg);color:#f3f3f7;margin:0;font:15px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+body.B{--bg:#100f1d;--card:#1b192c;--edge:#38354c;--main:#F2F7A1;--a:#6D67E4;--b:#46C2CB;--low:#453C67;--high:#217078;--muted:#bfbed3;--radius:18px}
+body.C{--bg:#131722;--card:#1E222D;--edge:#343a46;--main:#80acff;--a:#2962FF;--b:#26A69A;--low:#81454b;--high:#226259;--muted:#b3bdce;--radius:4px}
+header,main{max-width:1600px;margin:auto;padding:0 40px}header{height:56px;display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--edge)}header strong{font-size:24px;letter-spacing:-2px}header nav{margin-left:auto;display:flex;gap:8px}a{color:var(--muted);text-decoration:none;padding:5px 11px;border-radius:20px;font-size:13px}a[aria-current]{background:var(--edge);color:white}h1{margin:4px 0;font-size:36px;letter-spacing:-1.4px}.A h1,.A h2{font-family:Georgia,serif;font-weight:500}.C h2{font-family:Consolas,monospace}.lead{display:flex;justify-content:space-between;align-items:center;padding:19px 0}.lead span,small,p,header label{color:var(--muted)}.lead aside{border-left:2px solid var(--b);padding-left:14px;line-height:1.5}small{font-size:13px}.row{display:grid;gap:14px;margin-bottom:14px}.top{grid-template-columns:1.92fr 1fr}.pair{grid-template-columns:1fr 1fr}article{background:var(--card);border:1px solid var(--edge);border-radius:var(--radius);padding:18px 22px;min-width:0}h2{font-size:20px;letter-spacing:-.5px;margin:0 0 4px}p{font-size:14px;margin:0 0 8px}.head{display:flex;justify-content:space-between;align-items:center}.value{font:600 23px "Segoe UI";color:var(--main)}svg{width:100%;display:block}svg text{fill:var(--muted);font:13px "Segoe UI",sans-serif}svg .bright{fill:#fff;font-weight:600}.grid{stroke:var(--edge);stroke-width:1}.label{font-size:12px;letter-spacing:1.5px;color:var(--main);text-transform:uppercase}.qual{display:flex;gap:16px;flex-wrap:wrap;padding:8px 0}.qual b{color:var(--main)}details{border-top:1px solid var(--edge);padding:10px 0;color:var(--muted)}summary{cursor:pointer;color:#eee}.foot{margin-bottom:24px}.key{display:inline-block;width:9px;height:9px;background:var(--b);margin-right:5px} @media(max-width:850px){header,main{padding-left:14px;padding-right:14px}.row{grid-template-columns:1fr}.lead{align-items:start;flex-direction:column;gap:12px}header label{display:none}header{gap:5px}header nav{gap:0}a{padding:4px}.head{flex-wrap:wrap}}
+</style>
+<body><header><strong>P1A</strong><label>Research workspace</label><nav><a href="?theme=A">Midnight Berry</a><a href="?theme=B">Electric Aurora</a><a href="?theme=C">Trading terminal</a></nav></header>
+<main><div class="lead"><div><div class="label">Injected synthetic fixture</div><h1>Trading behaviour diagnostics</h1><span>Closed intraday trades · 1 July – 6 October 2026 · IST</span></div><aside><b>1 of 3 audited rules supported</b><br><small>Frozen injection recovery: 0 of 2</small></aside></div>
+<div class="row top"><article><div class="head"><h2>Cumulative realized net P&amp;L</h2><b class="value">₹4,021.34</b></div><p>After fees · one close per session across all 70 trading dates</p><div id="pnl"></div></article>
+<article><h2>Chronological partition</h2><p>Share of trades · split by complete IST sessions</p><div id="ring"></div></article></div>
+<div class="row pair"><article><h2>Held-out return differences</h2><p>Matching minus complement · percentage points</p><div id="bars"></div></article><article><h2>Uncertainty by rule</h2><p>Held-out difference · nominal 95% session-bootstrap interval, pp</p><div id="forest"></div></article></div>
+<div class="row pair"><article><h2>Behaviour interaction</h2><p>Discovery · mean net return (%) and observed trades per cell</p><div id="heat"></div></article><article><h2>Net return distribution</h2><p>Rule RLRR · boxes span Q1–Q3, whiskers span observed min–max</p><div id="boxes"></div></article></div>
+<article class="foot"><h2>Diagnostic evidence</h2><div class="qual" id="qual"></div><details><summary>Rule qualifications and failed gates</summary><div id="gates"></div></details><details><summary>Diagnostic report · deterministic summary</summary><p>Discovery selected the rules using 49 sessions. Evaluation audited the frozen rules on the following 21 sessions. One rule met held-out support criteria. Neither injected association met recovery criteria. The intervals are nominal and unadjusted for multiple comparisons. Synthetic retrospective associations do not establish causation or predict returns.</p></details></article></main>
+<script>
+const d=/*DATA*/null, theme=new URLSearchParams(location.search).get('theme')||'A';
+document.body.className=theme;document.querySelector('a[href="?theme='+(['A','B','C'].includes(theme)?theme:'A')+'"]').setAttribute('aria-current','page');
+const accent='var(--b)',alt='var(--a)',main='var(--main)', neg=theme==='C'?'#EF5350':alt;
+const txt=(x,y,s,anchor='start',cl='')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+cl+'">'+s+'</text>';
+const line=(x,y,X,Y,c='var(--edge)',w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const chart=(id,w,h,s)=>document.getElementById(id).innerHTML='<svg role="img" aria-label="'+document.getElementById(id).parentElement.querySelector('h2').textContent+'" viewBox="0 0 '+w+' '+h+'">'+s+'</svg>';
+const sign=(n,k=3)=>(n>=0?'+':'')+n.toFixed(k);
+let sx=i=>55+i*727/69, sy=n=>132-n*.020, cut=sx(48.5);
+let s='',pts=d.pnl.map((v,i)=>sx(i)+','+sy(v)).join(' ');
+for(let n of [-2000,0,2000,4000,6000])s+=line(55,sy(n),782,sy(n))+txt(47,sy(n)+4,n.toLocaleString(),'end');
+s+='<polygon fill="var(--b)" opacity=".12" points="55,132 '+pts+' 782,132"/><polyline fill="none" stroke="var(--main)" stroke-width="2.7" points="'+pts+'"/>';
+s+=line(cut,8,cut,179,'var(--muted)')+dot(sx(69),sy(d.pnl[69]),4,main);
+d.pnl.forEach((v,i)=>s+='<circle cx="'+sx(i)+'" cy="'+sy(v)+'" r="5" fill="transparent"><title>'+d.dates[i]+' · ₹'+v.toFixed(2)+'</title></circle>');
+s+=rect(55,184,cut-55,4,alt)+rect(cut,184,782-cut,4,accent)+txt(55,206,'01 JUL  ·  Discovery')+txt(cut+6,206,'08 SEP  ·  Held-out')+txt(782,206,'06 OCT','end');chart('pnl',800,214,s);
+let pct=816/1172, circ=2*Math.PI*62;
+s='<circle cx="90" cy="99" r="62" fill="none" stroke="var(--b)" stroke-width="15"/><circle cx="90" cy="99" r="62" fill="none" stroke="var(--a)" stroke-width="15" stroke-dasharray="'+circ*pct+' '+circ+'" transform="rotate(-90 90 99)"/>'+txt(90,98,'1,172','middle','bright')+txt(90,118,'trades','middle');
+for(let [i,name,count,sessions] of [[0,'Discovery',816,49],[1,'Held-out',356,21]]){
+let y=59+i*84;s+=dot(178,y,5,i?accent:alt)+txt(190,y+4,name)+txt(190,y+26,count+' trades · '+(100*count/1172).toFixed(1)+'%','start','bright')+txt(190,y+46,sessions+' sessions')}
+chart('ring',370,205,s);
+for(let mode of ['bars','forest']){
+let x=n=>65+(n+1.5)*397/2.5;s='';
+for(let v of [-1.5,-1,-.5,0,.5,1])s+=line(x(v),5,x(v),113,v===0?'var(--muted)':'var(--edge)')+txt(x(v),132,v,'middle');
+d.rules.forEach(([id,v,[lo,hi]],i)=>{let y=23+35*i;s+=txt(0,y+4,id,'start','bright');
+if(mode==='bars')s+=rect(Math.min(x(0),x(v)),y-7,Math.abs(x(v)-x(0)),14,v<0?neg:accent,2)+txt(490,y+4,sign(v),'start','bright');
+else s+=line(x(lo),y,x(hi),y,main,3)+line(x(lo),y-5,x(lo),y+5,main)+line(x(hi),y-5,x(hi),y+5,main)+dot(x(v),y,5,accent)+txt(470,y+4,'['+sign(lo,2)+', '+sign(hi,2)+']');});
+chart(mode,580,140,s)}
+s=txt(0,19,'Prior loss streak')+txt(339,19,'Prior entries in 60 minutes','middle');
+for(let i=0;i<4;i++)s+=txt(154+i*116,43,['0','1','2','3+'][i],'middle','bright');
+const peak=Math.max(...d.heat.flat().map(([n,v])=>Math.abs(v||0)));
+d.heat.forEach((row,i)=>{let y=51+i*44;s+=txt(65,y+24,['0','1','2+'][i],'end','bright');
+row.forEach(([n,v],j)=>{let x=100+j*116;let fill=n?'color-mix(in srgb, '+(v<0?'var(--low)':'var(--high)')+' '+Math.round(35+65*Math.abs(v)/peak)+'%, var(--card))':'var(--bg)';
+s+=rect(x,y,110,40,fill,3)+txt(x+55,y+16,n?sign(v,2)+'%':'—','middle','bright')+txt(x+55,y+32,'n = '+n,'middle','bright')})});chart('heat',580,188,s);
+let min=Math.floor(Math.min(...d.boxes.map(b=>b[1]))),max=Math.ceil(Math.max(...d.boxes.map(b=>b[5]))),bx=v=>128+(v-min)*365/(max-min);s='';
+for(let v=min;v<=max;v++)s+=line(bx(v),5,bx(v),153,v===0?'var(--muted)':'var(--edge)')+txt(bx(v),179,v+'%','middle');
+d.boxes.forEach(([n,lo,a,m,b,hi],i)=>{let y=[30,59,108,137][i],c=i%2?alt:accent;
+if(i%2===0)s+=txt(0,y-14,i?'HELD-OUT':'DISCOVERY');
+s+=txt(0,y+4,i%2?'Complement':'Matching','start','bright')+line(bx(lo),y,bx(hi),y,'var(--muted)',2)+line(bx(lo),y-4,bx(lo),y+4,main)+line(bx(hi),y-4,bx(hi),y+4,main)+rect(bx(a),y-8,bx(b)-bx(a),16,c,2)+line(bx(m),y-9,bx(m),y+9,'white',2)+txt(513,y+4,'n = '+n)});chart('boxes',580,188,s);
+qual.innerHTML=d.rules.map(([id,v,ci,status])=>'<span><b>'+id+'</b> · '+status.replaceAll('_',' ')+'</span>').join('');
+gates.innerHTML=d.rules.map(([id,v,ci,status,fail])=>'<p>'+id+' · '+(fail.length?fail.map(f=>f.replaceAll('_',' ')).join(', '):'All frozen support gates met')+'</p>').join('');
+</script></body></html>

@@ -1,0 +1,8 @@
+{
+  "isolation": "offline only; discovery must never load this file",
+  "seeds": {
+    "injected": 811,
+    "null": 912
+  },
+  "generator_rules": "two noisy multifeature return associations; parameters withheld from model"
+}
