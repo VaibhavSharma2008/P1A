@@ -1,6 +1,28 @@
 # P1A · Historical Trading Behaviour Diagnostics
 
-This is a local, synthetic-data-only diagnostic prototype. It finds exploratory associations with historical net percentage returns; it does **not** forecast prices, provide trading advice, connect to brokers, execute orders, or monitor markets.
+[Open the Midnight Berry demo](https://u9wexinsk82cdw4scxifbn.streamlit.app/) · [Submission checklist and walkthrough](SUBMISSION.md) · [Published source branch](https://github.com/VaibhavSharma2008/P1A/tree/integration/berry-release)
+
+P1A examines synthetic closed intraday trades to find combinations of behaviours associated with historical net returns after fees. The dashboard shows which discovery rules remain supported on later trading dates. Its scope excludes forecasting, order execution, broker integration and live monitoring.
+
+![Injected fixture with cumulative realized P&L and chronological trade partition](screenshots/berry-release/desktop-injected.png)
+
+[Candidate evidence](screenshots/berry-release/desktop-evidence.png) · [Null result](screenshots/berry-release/desktop-null.png) · [Mobile dashboard](screenshots/berry-release/mobile-injected.png)
+
+## Frozen demonstration results
+
+| Synthetic fixture | Discovery trades / sessions | Held-out trades / sessions | Eligible / audited / supported rules | Demonstration outcome |
+|---|---:|---:|---:|---|
+| Injected | 816 / 49 | 356 / 21 | 7 / 3 / 1 | Recovery failed, 0 of 2 injected associations recovered |
+| Return-null | 827 / 49 | 342 / 21 | 6 / 3 / 0 | Null demonstration passed, no sufficiently supported pattern |
+
+Held-out support evaluates a discovered rule against the frozen statistical gates. Injection recovery also requires agreement with the generator's true subgroup and direction. [Archived scorecard](evaluation_v04/offline/scorecard.json)
+
+## How a run works
+
+1. **Validate and derive features.** The selected preset or synthetic upload enters [the loader](p1a/features.py). One row represents a fully closed intraday position. The required columns are `trade_id`, `entry_time`, `exit_time`, `position_value_inr`, `gross_pnl_inr` and `fees_inr`.
+2. **Discover and audit.** A [shallow regression tree](p1a/analysis.py) discovers multi-feature rules on the earlier IST dates. The [rubric](p1a/rubric.py) evaluates the frozen rules on later dates using matching versus complementary trades.
+3. **Explore evidence.** The [Streamlit dashboard](dashboard.py) consumes [validated analysis results](p1a/interface.py). Six charts cover realized P&L, trade proportions, return differences, session-bootstrap intervals, observed behaviour combinations and partition-specific return distributions.
+4. **Generate a report.** The [report engine](p1a/report.py) renders canonical facts and disclosures. Its optional Gemini adapter accepts verified evidence references. The submission walkthrough uses the deterministic report and requires no API key.
 
 ## Start the local dashboard
 
@@ -12,7 +34,7 @@ python -m venv .venv
 .venv\Scripts\python -m streamlit run dashboard.py --server.address 127.0.0.1
 ```
 
-Select a scored synthetic fixture or upload a standardized six-column CSV. Select **Analyze** to audit the frozen rules, choose a rule to inspect its partition comparisons, then select **Generate report**. Input changes clear prior findings and reports. Each analysis receives a fresh run ID. File processing and bootstrap calculations run locally.
+Select a scored synthetic fixture or upload a standardized six-column CSV. Select **Analyze** to audit the frozen rules, choose a rule to inspect its partition comparisons, then select **Generate report**. Input changes clear prior findings and reports. Each analysis receives a fresh run ID. File processing and bootstrap calculations run in the Streamlit server process. Use synthetic uploads only.
 
 The report defaults to **Rule-based report · offline fallback · not AI-generated**. Only the two frozen synthetic CSV fingerprints are eligible for optional server-side Gemini reporting. The existing Generate report button invokes the adapter once per click. Other uploads stay local.
 
@@ -49,17 +71,6 @@ Each evidence file records the parameters, partition dates and sizes, discovery 
 
 The offline scorecard compares every audited rule to each true held-out subgroup. Recovery requires F1 ≥ 0.60, the intended direction in both partitions, and held-out support for the same rule. Each dataset has one fixed holdout. Phase 2 uses the scored v0.4 CSVs for both presets. Only validated analysis evidence enters the versioned reporting contract.
 
-## Deploy the submission on Streamlit Community Cloud
+## Hosted preview
 
-1. After publication approval, select the GitHub repository and its visibility. For a new repository, create it empty. From the submission worktree, verify the remote destination with `git remote get-url origin` and the release revision with `git rev-parse release/submission`. If origin points elsewhere, register the approved URL under a new remote name and use that name in the next command.
-2. Publish only the reviewed branch with `git push --set-upstream origin release/submission`. In GitHub, select that branch and check that its latest commit matches the reviewed revision.
-3. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with access to the repository. Select **Create app**, then **Yup, I have an app**. Enter the approved GitHub owner/repository, branch `release/submission`, and entrypoint `dashboard.py` at the repository root.
-4. In **Advanced settings**, select **Python 3.12** and leave **Secrets** empty for the submission demo. Leave the Gemini authorization and free-tier flags unset. Save, then select **Deploy** after hosting approval. Community Cloud installs the root `requirements.txt` and manages the server address and port. [Deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
-5. Open the resulting app URL with the intended audience permissions and complete the checklist before sharing it. Review the app logs if startup fails.
-
-### Demo checklist
-
-- Select **Injected synthetic fixture**, then **Analyze**. Check 3 audited rules and 1 supported finding. Distinguish this from the archived injection recovery result of 0/2.
-- Inspect discovery and held-out evidence, units and confidence interval. Select **Generate report** and confirm **Rule-based report · offline fallback · not AI-generated**.
-- Switch to **Return-null synthetic fixture**. Confirm the prior report clears, run **Analyze**, and check 3 audited rules, 0 supported and the no-pattern message.
-- In upload mode, try the repository's null CSV and then a malformed six-column history. Confirm the valid upload reproduces the null result and the rejected file clears prior results.
+Community Cloud preview source: `integration/berry-release`. Entrypoint: `dashboard.py`. The verified local release environment uses Python 3.12 and the root `requirements.txt`. Leave Secrets empty for the offline demo. The included Codespaces devcontainer specifies Python 3.11 and separate preview startup flags. Use the local setup above to reproduce the tested configuration.
