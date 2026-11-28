@@ -6,6 +6,12 @@
 - [ ] Confirm the pitch and screenshots disclose the failed injected recovery and the passed null demonstration. Label the offline report as rule-based.
 - [ ] Have the submission owner verify the final app, repository and presentation links in the submitted entry.
 
+## Release gates
+
+[GitHub repository](https://github.com/VaibhavSharma2008/P1A) · [Hosted demo](https://u9wexinsk82cdw4scxifbn.streamlit.app/)
+
+Project Control reviews the candidate before merging to main. The submission owner verifies signed-out access and supplies the final presentation link. Keep hosted Gemini disabled for anonymous visitors. Live access remains unverified and requires separate approval for a private free-tier test.
+
 ## Three-minute walkthrough
 
 1. **Load the injected history.** Select **Injected synthetic fixture**, then **Analyze**. Trace cumulative realized P&L across all 70 sessions. The partition marker separates 49 discovery sessions from 21 held-out sessions. The donut slices count trades.
