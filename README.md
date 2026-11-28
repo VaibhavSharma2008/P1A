@@ -48,3 +48,18 @@ The original Phase 1 holdouts (seeds 811 and 912) were inspected under the provi
 Each evidence file records the parameters, partition dates and sizes, discovery sample SD (ddof=1), realized leaf minimum, ranked rules, per-group means and counts, interval seeds, valid resamples, and qualification failures. The existing coarse split grid and generator strengths are retained. Bootstrap percentiles use linear interpolation. Nominal 95% intervals are unadjusted for multiple comparisons and date resampling can leave cross-day dependence. Findings describe synthetic retrospective associations only. Holding duration is observed after close. No causal inference or trading advice.
 
 The offline scorecard compares every audited rule to each true held-out subgroup. Recovery requires F1 ≥ 0.60, the intended direction in both partitions, and held-out support for the same rule. Each dataset has one fixed holdout. Phase 2 uses the scored v0.4 CSVs for both presets. Only validated analysis evidence enters the versioned reporting contract.
+
+## Deploy the submission on Streamlit Community Cloud
+
+1. After publication approval, select the GitHub repository and its visibility. For a new repository, create it empty. From the submission worktree, verify the remote destination with `git remote get-url origin` and the release revision with `git rev-parse release/submission`. If origin points elsewhere, register the approved URL under a new remote name and use that name in the next command.
+2. Publish only the reviewed branch with `git push --set-upstream origin release/submission`. In GitHub, select that branch and check that its latest commit matches the reviewed revision.
+3. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with access to the repository. Select **Create app**, then **Yup, I have an app**. Enter the approved GitHub owner/repository, branch `release/submission`, and entrypoint `dashboard.py` at the repository root.
+4. In **Advanced settings**, select **Python 3.12** and leave **Secrets** empty for the submission demo. Leave the Gemini authorization and free-tier flags unset. Save, then select **Deploy** after hosting approval. Community Cloud installs the root `requirements.txt` and manages the server address and port. [Deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+5. Open the resulting app URL with the intended audience permissions and complete the checklist before sharing it. Review the app logs if startup fails.
+
+### Demo checklist
+
+- Select **Injected synthetic fixture**, then **Analyze**. Check 3 audited rules and 1 supported finding. Distinguish this from the archived injection recovery result of 0/2.
+- Inspect discovery and held-out evidence, units and confidence interval. Select **Generate report** and confirm **Rule-based report · offline fallback · not AI-generated**.
+- Switch to **Return-null synthetic fixture**. Confirm the prior report clears, run **Analyze**, and check 3 audited rules, 0 supported and the no-pattern message.
+- In upload mode, try the repository's null CSV and then a malformed six-column history. Confirm the valid upload reproduces the null result and the rejected file clears prior results.

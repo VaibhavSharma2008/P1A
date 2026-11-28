@@ -22,3 +22,12 @@ service-account*.json
 .codex/
 .DS_Store
 Thumbs.db
+
+# Local scratch files and alternate virtual environments
+tmp/
+temp/
+*.tmp
+*.bak
+.venv-*/
+.envrc
+.streamlit/secrets.toml.*
