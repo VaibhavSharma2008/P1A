@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from streamlit.testing.v1 import AppTest
+from tests.studio_driver import dispatch
 
 from p1a.interface import NO_MESSAGE, STATUSES, execute, prepare, validate
 from p1a.report import FALLBACK, generate_report, layout, packet
@@ -136,26 +137,19 @@ class IntegrationTests(unittest.TestCase):
     @patch.dict("os.environ",{"P1A_ALLOW_PAID_REPORTS":"0"})
     def test_streamlit_switch_upload_report_and_repeat_analysis(self):
         app=AppTest.from_file(str(ROOT/"dashboard.py"),default_timeout=60).run()
-        self.assertTrue(app.button[0].disabled)
-        for source,name in [("Injected synthetic fixture","injected"),("Return-null synthetic fixture","null")]:
-            app.selectbox[0].select(source).run()
-            self.assertIsNone(app.session_state["report"])
-            self.assertIsNone(app.session_state["result"])
-            app.button[0].click().run()
-            self.assertFalse(app.exception)
-            self.assertEqual(app.session_state["result"]["aggregate"]["held_out_supported_count"],int(name=="injected"))
-            app.button[1].click().run()
-            self.assertTrue(any(FALLBACK in w.value for w in app.markdown))
-        old=app.session_state["result"]["run_id"]
-        app.button[0].click().run()
-        self.assertNotEqual(old,app.session_state["result"]["run_id"])
-        self.assertIsNone(app.session_state["report"])
-        app.selectbox[0].select("Upload standardized synthetic CSV").run()
-        app.file_uploader[0].set_value(("history.csv",(FIX/"null_patterns.csv").read_bytes(),"text/csv")).run()
-        app.button[0].click().run()
-        self.assertEqual(app.session_state["result"]["null_result"]["message"],NO_MESSAGE)
-        app.file_uploader[0].set_value(("history.csv",b"bad,header","text/csv")).run()
-        self.assertTrue(app.button[0].disabled)
-        self.assertIsNone(app.session_state["result"])
-        self.assertIn("rejected",app.error[0].value)
-        self.assertFalse(app.exception)
+        for source in ("injected", "null"):
+            state = dispatch(app, "analyze", source=source)
+            self.assertEqual(state["result"]["aggregate"]["held_out_supported_count"], int(source == "injected"))
+            self.assertIsNone(state["report"])
+            state = dispatch(app, "report", run_id=state["result"]["run_id"])
+            self.assertEqual(state["report"]["disclosures"], state["result"]["limitations"])
+        old_id = state["result"]["run_id"]
+        state = dispatch(app, "analyze", source="upload", csv=(FIX / "null_patterns.csv").read_text())
+        self.assertNotEqual(old_id, state["result"]["run_id"])
+        self.assertEqual(state["result"]["null_result"]["message"], NO_MESSAGE)
+        self.assertIsNone(state["history"]["recovery"])
+        state = dispatch(app, "report", run_id=old_id)
+        self.assertIsNone(state["report"])
+        state = dispatch(app, "analyze", source="upload", csv="bad,header")
+        self.assertIn("rejected", state["error"])
+        self.assertIsNone(state["history"])
