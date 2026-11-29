@@ -303,7 +303,7 @@ function syncChapter(){
   nav.dataset.scene=current.hash.slice(1);
 }
 let queued=false;
-addEventListener('scroll',()=>{if(!queued&&!$('work').hidden){queued=true;requestAnimationFrame(()=>{syncChapter();queued=false;});}},{passive:true});
+document.body.addEventListener('scroll',()=>{if(!queued&&!$('work').hidden){queued=true;requestAnimationFrame(()=>{syncChapter();queued=false;});}},{passive:true});
 function setFocus(expanded){
   $('equity').classList.toggle('focus',expanded);
   $('focus').setAttribute('aria-expanded',expanded);
@@ -333,7 +333,7 @@ function render(args){
     $('landing').hidden=!!next;$('work').hidden=!next;document.body.classList.toggle('opened',!!next);
     if(next){renderHistory(next);syncChapter();$('workspaceTitle').focus({preventScroll:true});}
     else if(wasOpen){$('csv').value='';$('open').focus({preventScroll:true});}
-    window.scrollTo({top:0,behavior:'instant'});
+    document.body.scrollTo({top:0,behavior:'instant'});
   }
   // A report response only fills the evidence record. Client-side chart and reading state survive reruns.
   if(args.error || changed || args.report || pending==='analyze' && !next){
