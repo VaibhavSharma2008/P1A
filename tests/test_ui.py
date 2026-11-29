@@ -9,7 +9,7 @@ from unittest.mock import patch
 from streamlit.testing.v1 import AppTest
 
 from p1a.interface import NO_MESSAGE, execute, prepare
-from p1a.report import FALLBACK
+from tests.studio_driver import dispatch
 from p1a.ui.charts import build_heldout_ci_chart, build_partition_comparison_chart
 from p1a.ui.formatting import (
     describe_reason_code,
@@ -112,81 +112,39 @@ class UIFormattingAndChartTests(unittest.TestCase):
 
 
 class StreamlitDashboardTests(unittest.TestCase):
-    @patch.dict("os.environ", {"P1A_ALLOW_PAID_REPORTS": "0"})
     def test_presets_upload_errors_and_contract_fail_closed(self):
         app = AppTest.from_file(str(ROOT / "dashboard.py"), default_timeout=60).run()
-        self.assertTrue(app.button[0].disabled)
-        self.assertTrue(any("Select a synthetic example" in w.value for w in app.info))
+        self.assertIsNone(app.session_state["studio"]["history"])
+        state = dispatch(app, "analyze", source="injected")
+        self.assertEqual(state["result"]["aggregate"]["held_out_supported_count"], 1)
+        self.assertEqual(state["history"]["recovery"], {"recovered": 0, "total": 2})
+        state = dispatch(app, "report", run_id=state["result"]["run_id"])
+        self.assertEqual(state["report"]["run_id"], state["result"]["run_id"])
+        state = dispatch(app, "change")
+        self.assertIsNone(state["report"])
+        self.assertIsNone(state["history"])
+        state = dispatch(app, "analyze", source="null")
+        self.assertTrue(state["result"]["null_result"]["active"])
+        content = (FIX / "null_patterns.csv").read_text().splitlines()
+        state = dispatch(app, "analyze", source="upload", csv="\n".join(content[:2]))
+        self.assertIn("analysis_failed", state["error"])
+        state = dispatch(app, "analyze", source="upload", csv="")
+        self.assertIn("rejected", state["error"])
+        self.assertIsNone(state["result"])
 
-        # 1. Injected preset: renders supported candidate without claiming O-09 pass
-        app.selectbox[0].select("Injected synthetic fixture").run()
-        self.assertFalse(app.button[0].disabled)
-        app.button[0].click().run()
-        self.assertFalse(app.exception)
-        res_inj = app.session_state["result"]
-        self.assertEqual(res_inj["summary_status"], "supported_patterns_found")
-        self.assertEqual(res_inj["aggregate"]["held_out_supported_count"], 1)
-        self.assertTrue(any("0 of 2" in w.value for w in app.markdown))
-        app.button[1].click().run()
-        self.assertTrue(any(FALLBACK in w.value for w in app.markdown))
-        self.assertEqual(app.session_state["report"][1]["run_id"], res_inj["run_id"])
-
-        # 2. Switch to null preset: stale result & report cleared, no_sufficiently_supported_pattern rendered
-        app.selectbox[0].select("Return-null synthetic fixture").run()
-        self.assertIsNone(app.session_state["result"])
-        self.assertIsNone(app.session_state["report"])
-        app.button[0].click().run()
-        self.assertFalse(app.exception)
-        res_null = app.session_state["result"]
-        self.assertEqual(res_null["summary_status"], "no_sufficiently_supported_pattern")
-        self.assertEqual(res_null["aggregate"]["held_out_supported_count"], 0)
-        app.button[1].click().run()
-        self.assertTrue(any(FALLBACK in w.value for w in app.markdown))
-
-        # 3. Single-date CSV triggers analysis_failed (distinct from no_pattern)
-        header, first_row, *_ = (FIX / "null_patterns.csv").read_bytes().splitlines()
-        app.selectbox[0].select("Upload standardized synthetic CSV").run()
-        app.file_uploader[0].set_value(("one_row.csv", header + b"\n" + first_row + b"\n", "text/csv")).run()
-        self.assertFalse(app.button[0].disabled)
-        app.button[0].click().run()
-        self.assertEqual(app.session_state["result"]["analysis_status"], "analysis_failed")
-        self.assertTrue(any("analysis_failed" in w.value for w in app.error))
-
-        # 4. Empty CSV triggers full-file rejection and disables Analyze
-        app.file_uploader[0].set_value(("empty.csv", b"", "text/csv")).run()
-        self.assertTrue(app.button[0].disabled)
-        self.assertIsNone(app.session_state["result"])
-        self.assertTrue(any("rejected" in w.value for w in app.error))
-
-    @patch.dict("os.environ", {"P1A_ALLOW_PAID_REPORTS": "0"})
     def test_interface_contract_error_and_zero_candidates_render_cleanly(self):
         app = AppTest.from_file(str(ROOT / "dashboard.py"), default_timeout=60).run()
-        app.selectbox[0].select("Return-null synthetic fixture").run()
-
-        # Zero candidates state via real adapt/validate path
-        base_res = _run_fixture("null")
-        empty_cands = copy.deepcopy(base_res)
-        empty_cands["candidates"] = []
-        empty_cands["aggregate"] = dict(
-            audited_count=0, held_out_supported_count=0, tentative_count=0, not_supported_count=0
-        )
-        empty_cands["null_result"] = dict(
-            active=True,
-            code="no_sufficiently_supported_pattern",
-            reason_codes=["no_eligible_rules"],
-            message=NO_MESSAGE,
-        )
-        with patch("p1a.interface.execute", return_value=empty_cands):
-            app.button[0].click().run()
-        self.assertFalse(app.exception)
-        self.assertTrue(any("no_eligible_rules" in w.value for w in app.info))
-
-        # Contract violation fails closed in dashboard's validate(r) guard and clears stale report
-        app.button[1].click().run()
-        self.assertIsNotNone(app.session_state["report"])
-        bad_res = copy.deepcopy(base_res)
-        bad_res["aggregate"]["audited_count"] = 99
-        with patch("p1a.interface.execute", return_value=bad_res):
-            app.button[0].click().run()
-        self.assertIsNone(app.session_state["report"])
-        self.assertTrue(any("Interface contract error" in w.value for w in app.error))
+        result = _run_fixture("null")
+        result.update(candidates=[], aggregate=dict(audited_count=0, held_out_supported_count=0,
+                      tentative_count=0, not_supported_count=0), null_result=dict(active=True,
+                      code="no_sufficiently_supported_pattern", reason_codes=["no_eligible_rules"], message=NO_MESSAGE))
+        with patch("p1a.interface.execute", return_value=result):
+            state = dispatch(app, "analyze", source="null")
+        self.assertEqual(state["history"]["rules"], [])
+        state = dispatch(app, "report", run_id=result["run_id"])
+        self.assertTrue(state["report"])
+        result["aggregate"]["audited_count"] = 99
+        with patch("p1a.interface.execute", return_value=result):
+            state = dispatch(app, "analyze", source="null")
+        self.assertIn("Interface contract error", state["error"])
+        self.assertIsNone(state["report"])

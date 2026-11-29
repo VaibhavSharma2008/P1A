@@ -1,12 +1,12 @@
 # P1A · Historical Trading Behaviour Diagnostics
 
-[Open the Midnight Berry demo](https://u9wexinsk82cdw4scxifbn.streamlit.app/) · [Submission checklist and walkthrough](SUBMISSION.md) · [Published source branch](https://github.com/VaibhavSharma2008/P1A/tree/integration/berry-release)
+[Open the Midnight Berry demo](https://p1a-codeverse.streamlit.app/) · [Submission checklist and walkthrough](SUBMISSION.md) · [Published source branch](https://github.com/VaibhavSharma2008/P1A/tree/integration/berry-release)
 
 P1A examines synthetic closed intraday trades to find combinations of behaviours associated with historical net returns after fees. The dashboard shows which discovery rules remain supported on later trading dates. Its scope excludes forecasting, order execution, broker integration and live monitoring.
 
-![Injected fixture with cumulative realized P&L and chronological trade partition](screenshots/berry-release/desktop-injected.png)
+![Motion Studio displaying the injected fixture](screenshots/motion-studio/03-completed-results.png)
 
-[Candidate evidence](screenshots/berry-release/desktop-evidence.png) · [Null result](screenshots/berry-release/desktop-null.png) · [Mobile dashboard](screenshots/berry-release/mobile-injected.png)
+[Discover](screenshots/motion-studio/05-discover.png) · [Validate](screenshots/motion-studio/06-validate.png) · [Explain](screenshots/motion-studio/07-explain.png) · [Mobile dashboard](screenshots/motion-studio/10-mobile-results.png)
 
 ## Frozen demonstration results
 
@@ -21,7 +21,7 @@ Held-out support evaluates a discovered rule against the frozen statistical gate
 
 1. **Validate and derive features.** The selected preset or synthetic upload enters [the loader](p1a/features.py). One row represents a fully closed intraday position. The required columns are `trade_id`, `entry_time`, `exit_time`, `position_value_inr`, `gross_pnl_inr` and `fees_inr`.
 2. **Discover and audit.** A [shallow regression tree](p1a/analysis.py) discovers multi-feature rules on the earlier IST dates. The [rubric](p1a/rubric.py) evaluates the frozen rules on later dates using matching versus complementary trades.
-3. **Explore evidence.** The [Streamlit dashboard](dashboard.py) consumes [validated analysis results](p1a/interface.py). Six charts cover realized P&L, trade proportions, return differences, session-bootstrap intervals, observed behaviour combinations and partition-specific return distributions.
+3. **Explore evidence.** The [Streamlit dashboard](dashboard.py) consumes [validated analysis results](p1a/interface.py). Six charts cover realized P&L, session partition and trade counts, return differences, session-bootstrap intervals, observed behaviour combinations and partition-specific return distributions.
 4. **Generate a report.** The [report engine](p1a/report.py) renders canonical facts and disclosures. Its optional Gemini adapter accepts verified evidence references. The submission walkthrough uses the deterministic report and requires no API key.
 
 ## Start the local dashboard
@@ -34,9 +34,9 @@ python -m venv .venv
 .venv\Scripts\python -m streamlit run dashboard.py --server.address 127.0.0.1
 ```
 
-Select a scored synthetic fixture or upload a standardized six-column CSV. Select **Analyze** to audit the frozen rules, choose a rule to inspect its partition comparisons, then select **Generate report**. Input changes clear prior findings and reports. Each analysis receives a fresh run ID. File processing and bootstrap calculations run in the Streamlit server process. Use synthetic uploads only.
+Select a scored synthetic fixture or upload a standardized six-column CSV. Select **Enter the studio** to audit the frozen rules, choose a rule to inspect its partition comparisons, then select **Generate report**. Input changes clear prior findings and reports. Each analysis receives a fresh run ID. File processing and bootstrap calculations run in the Streamlit server process. Use synthetic uploads only.
 
-The report defaults to **Rule-based report · offline fallback · not AI-generated**. Only the two frozen synthetic CSV fingerprints are eligible for optional server-side Gemini reporting. The existing Generate report button invokes the adapter once per click. Other uploads stay local.
+The Motion Studio interface always generates the offline report from validated facts for the active run. Its browser component keeps chart ranges, rule selection, crosshairs and chapter navigation local. Python handles explicit analysis, dataset changes and report actions. The optional Gemini transport remains available for separately authorized private testing.
 
 For a future authorized free-tier smoke test, privately configure the server environment with `GEMINI_API_KEY`. The allowlisted default for `P1A_GEMINI_MODEL` is `gemini-3.5-flash-lite`. Verify the key's actual project has no billing risk, free quota and structured output access before setting `P1A_GEMINI_FREE_TIER_VERIFIED=1`. Set `P1A_GEMINI_LIVE_AUTHORIZED=1` only for the separately approved request. In that environment the following command invokes the report once on the null fixture and prints only its verification outcome. Remove the authorization setting immediately afterward. An SDK timeout or rejection produces the offline report without retry.
 
@@ -73,4 +73,4 @@ The offline scorecard compares every audited rule to each true held-out subgroup
 
 ## Hosted preview
 
-Community Cloud preview source: `integration/berry-release`. Entrypoint: `dashboard.py`. The verified local release environment uses Python 3.12 and the root `requirements.txt`. Leave Secrets empty for the offline demo. The Codespaces configuration also selects Python 3.12 and installs the root requirements.
+For a separate Motion Studio preview, select branch `integration/motion-studio-v5` and entrypoint `dashboard.py`. The verified local release environment uses Python 3.12 and the root `requirements.txt`. Leave Secrets empty for the offline demo. The Codespaces configuration also selects Python 3.12 and installs the root requirements.
