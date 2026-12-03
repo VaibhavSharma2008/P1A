@@ -1,0 +1,125 @@
+{
+  "target": "net_return_pct",
+  "predictors": [
+    "entry_minute_of_day",
+    "prior_entries_60m",
+    "position_value_inr",
+    "prior_completed_loss_streak",
+    "holding_minutes"
+  ],
+  "method": "Chronological 70/30 session split; ridge-stabilized linear model with all pairwise feature interactions.",
+  "results": {
+    "injected": {
+      "dataset": "injected_patterns.csv",
+      "trades": 1228,
+      "sessions": 80,
+      "discovery_sessions": 56,
+      "holdout_sessions": 24,
+      "discovery_r2": 0.013377562104557317,
+      "holdout_r2": -0.0004946105980516702,
+      "holdout_mae": 6865.6151078222865,
+      "top_discovery_interactions": [
+        {
+          "name": "entry_minute_of_day x prior_entries_60m",
+          "coefficient": -396.8186996685698
+        },
+        {
+          "name": "position_value_inr x holding_minutes",
+          "coefficient": 266.4104937163914
+        },
+        {
+          "name": "entry_minute_of_day x position_value_inr",
+          "coefficient": -131.5260631214884
+        },
+        {
+          "name": "prior_entries_60m x position_value_inr",
+          "coefficient": -123.11642270006628
+        },
+        {
+          "name": "position_value_inr x prior_completed_loss_streak",
+          "coefficient": -100.33664744423342
+        },
+        {
+          "name": "prior_entries_60m x prior_completed_loss_streak",
+          "coefficient": -96.59429373113885
+        },
+        {
+          "name": "prior_completed_loss_streak x holding_minutes",
+          "coefficient": 88.44775424879782
+        },
+        {
+          "name": "prior_entries_60m x holding_minutes",
+          "coefficient": -62.11339220946095
+        },
+        {
+          "name": "entry_minute_of_day x prior_completed_loss_streak",
+          "coefficient": 57.31081761389419
+        },
+        {
+          "name": "entry_minute_of_day x holding_minutes",
+          "coefficient": -30.434842460620473
+        }
+      ],
+      "quality_report": "DataQualityReport(source='C:\\\\Users\\\\pranj\\\\Downloads\\\\P1A_Market_Realistic_Simulator\\\\P1A_Market_Realistic_Simulator\\\\data\\\\input\\\\injected_patterns.csv', total_rows=1228, valid_rows=1228, rejected_rows=0, fatal_errors=[], warnings=['row 1000: unusually large absolute net return (-71.6995%)', 'row 1001: unusually large absolute net return (-72.7249%)', 'row 1002: unusually large absolute net return (-71.8994%)', 'row 1003: unusually large absolute net return (-71.6760%)', 'row 1004: unusually large absolute net return (71.3440%)', 'row 1005: unusually large absolute net return (-72.5997%)', 'row 1006: unusually large absolute net return (-69.5334%)', 'row 1007: unusually large absolute net return (-71.9800%)', 'row 1008: unusually large absolute net return (-70.7407%)', 'row 1009: unusually large absolute net return (-69.1973%)', 'row 1010: unusually large absolute net return (-72.2086%)', 'row 1011: unusually large absolute net return (70.6901%)', 'row 1012: unusually large absolute net return (71.4823%)', 'row 1013: unusually large absolute net return (-71.6691%)', 'row 1014: unusually large absolute net return (72.4760%)', 'row 1124: unusually large absolute net return (-172532.2898%)', 'row 1125: unusually large absolute net return (-172532.1520%)', 'row 1126: unusually large absolute net return (172534.3180%)', 'row 1127: unusually large absolute net return (172528.7337%)', 'row 1128: unusually large absolute net return (-172530.5164%)', 'row 1129: unusually large absolute net return (172533.9607%)', 'row 1130: unusually large absolute net return (-172534.2887%)', 'row 1131: unusually large absolute net return (172531.9816%)', 'row 1132: unusually large absolute net return (-172532.5195%)', 'row 1133: unusually large absolute net return (-172532.2209%)', 'row 1134: unusually large absolute net return (-172532.2876%)', 'row 1135: unusually large absolute net return (172532.4525%)', 'row 1136: unusually large absolute net return (172532.7788%)', 'row 1137: unusually large absolute net return (172530.6450%)', 'row 151: unusually large absolute net return (-111.6325%)', 'row 152: unusually large absolute net return (-111.2019%)', 'row 153: unusually large absolute net return (-109.2132%)', 'row 154: unusually large absolute net return (-111.8339%)', 'row 155: unusually large absolute net return (110.3482%)', 'row 156: unusually large absolute net return (111.1947%)', 'row 157: unusually large absolute net return (-108.3528%)', 'row 158: unusually large absolute net return (-110.0990%)', 'row 159: unusually large absolute net return (110.2373%)', 'row 160: unusually large absolute net return (108.9640%)', 'row 161: unusually large absolute net return (-110.6176%)', 'row 162: unusually large absolute net return (-110.4582%)', 'row 33: unusually large absolute net return (-34894.4674%)', 'row 34: unusually large absolute net return (-34894.4224%)', 'row 35: unusually large absolute net return (34894.6712%)', 'row 36: unusually large absolute net return (34895.4191%)', 'row 37: unusually large absolute net return (-34893.6809%)', 'row 38: unusually large absolute net return (34893.6171%)', 'row 39: unusually large absolute net return (34893.6842%)', 'row 40: unusually large absolute net return (34893.9542%)', 'row 41: unusually large absolute net return (34894.8954%)', 'row 42: unusually large absolute net return (34894.0534%)', 'row 43: unusually large absolute net return (34894.1551%)', 'row 44: unusually large absolute net return (-34896.8683%)', 'row 45: unusually large absolute net return (-34894.0556%)', 'row 46: unusually large absolute net return (-34894.3679%)', 'row 47: unusually large absolute net return (34893.7960%)', 'row 48: unusually large absolute net return (34894.7302%)', 'row 49: unusually large absolute net return (-34894.7441%)', 'row 50: unusually large absolute net return (-34895.2628%)', 'row 999: unusually large absolute net return (72.7386%)'], timestamp_convention='ISO 8601 with explicit +05:30 (IST), second precision', fee_formula_check='net_pnl_inr = gross_pnl_inr - fees_inr', feature_contract_version='P1A-O01-v1')"
+    },
+    "null": {
+      "dataset": "null_patterns.csv",
+      "trades": 1228,
+      "sessions": 80,
+      "discovery_sessions": 56,
+      "holdout_sessions": 24,
+      "discovery_r2": 0.013187275826468725,
+      "holdout_r2": -0.00018521299903473398,
+      "holdout_mae": 6858.209066601494,
+      "top_discovery_interactions": [
+        {
+          "name": "entry_minute_of_day x prior_entries_60m",
+          "coefficient": -395.52993329957206
+        },
+        {
+          "name": "position_value_inr x holding_minutes",
+          "coefficient": 275.23759169590556
+        },
+        {
+          "name": "prior_completed_loss_streak x holding_minutes",
+          "coefficient": 123.80116960686864
+        },
+        {
+          "name": "prior_entries_60m x position_value_inr",
+          "coefficient": -111.2783057938451
+        },
+        {
+          "name": "entry_minute_of_day x position_value_inr",
+          "coefficient": -108.61461747047277
+        },
+        {
+          "name": "entry_minute_of_day x prior_completed_loss_streak",
+          "coefficient": 89.04883406426745
+        },
+        {
+          "name": "entry_minute_of_day x holding_minutes",
+          "coefficient": -87.67644940336552
+        },
+        {
+          "name": "position_value_inr x prior_completed_loss_streak",
+          "coefficient": -66.4322915917384
+        },
+        {
+          "name": "prior_entries_60m x prior_completed_loss_streak",
+          "coefficient": -41.01256162910858
+        },
+        {
+          "name": "prior_entries_60m x holding_minutes",
+          "coefficient": -31.93036306929976
+        }
+      ],
+      "quality_report": "DataQualityReport(source='C:\\\\Users\\\\pranj\\\\Downloads\\\\P1A_Market_Realistic_Simulator\\\\P1A_Market_Realistic_Simulator\\\\data\\\\input\\\\null_patterns.csv', total_rows=1228, valid_rows=1228, rejected_rows=0, fatal_errors=[], warnings=['row 1000: unusually large absolute net return (-69.4445%)', 'row 1001: unusually large absolute net return (-71.0779%)', 'row 1002: unusually large absolute net return (-72.3855%)', 'row 1003: unusually large absolute net return (-73.8723%)', 'row 1004: unusually large absolute net return (72.4013%)', 'row 1005: unusually large absolute net return (-72.0587%)', 'row 1006: unusually large absolute net return (-70.6706%)', 'row 1007: unusually large absolute net return (-72.2363%)', 'row 1008: unusually large absolute net return (-72.1585%)', 'row 1009: unusually large absolute net return (-71.7765%)', 'row 1010: unusually large absolute net return (-70.7293%)', 'row 1011: unusually large absolute net return (70.3419%)', 'row 1012: unusually large absolute net return (71.8721%)', 'row 1013: unusually large absolute net return (-72.1995%)', 'row 1014: unusually large absolute net return (71.7659%)', 'row 1124: unusually large absolute net return (-172531.6412%)', 'row 1125: unusually large absolute net return (-172533.4415%)', 'row 1126: unusually large absolute net return (172538.3462%)', 'row 1127: unusually large absolute net return (172532.7898%)', 'row 1128: unusually large absolute net return (-172533.9790%)', 'row 1129: unusually large absolute net return (172531.8755%)', 'row 1130: unusually large absolute net return (-172532.0093%)', 'row 1131: unusually large absolute net return (172532.2925%)', 'row 1132: unusually large absolute net return (-172535.4559%)', 'row 1133: unusually large absolute net return (-172533.5706%)', 'row 1134: unusually large absolute net return (-172531.0133%)', 'row 1135: unusually large absolute net return (172533.8129%)', 'row 1136: unusually large absolute net return (172532.5254%)', 'row 1137: unusually large absolute net return (172532.2506%)', 'row 151: unusually large absolute net return (-112.1228%)', 'row 152: unusually large absolute net return (-111.1639%)', 'row 153: unusually large absolute net return (-111.2824%)', 'row 154: unusually large absolute net return (-108.4399%)', 'row 155: unusually large absolute net return (111.4370%)', 'row 156: unusually large absolute net return (109.2454%)', 'row 157: unusually large absolute net return (-111.6192%)', 'row 158: unusually large absolute net return (-110.5360%)', 'row 159: unusually large absolute net return (108.6016%)', 'row 160: unusually large absolute net return (109.6178%)', 'row 161: unusually large absolute net return (-110.4146%)', 'row 162: unusually large absolute net return (-109.5448%)', 'row 33: unusually large absolute net return (-34891.7480%)', 'row 34: unusually large absolute net return (-34894.2065%)', 'row 35: unusually large absolute net return (34894.9298%)', 'row 36: unusually large absolute net return (34894.3315%)', 'row 37: unusually large absolute net return (-34894.2619%)', 'row 38: unusually large absolute net return (34894.4326%)', 'row 39: unusually large absolute net return (34895.1817%)', 'row 40: unusually large absolute net return (34895.3160%)', 'row 41: unusually large absolute net return (34894.7649%)', 'row 42: unusually large absolute net return (34893.3776%)', 'row 43: unusually large absolute net return (34893.7515%)', 'row 44: unusually large absolute net return (-34894.0355%)', 'row 45: unusually large absolute net return (-34896.2913%)', 'row 46: unusually large absolute net return (-34895.5135%)', 'row 47: unusually large absolute net return (34893.6096%)', 'row 48: unusually large absolute net return (34893.5889%)', 'row 49: unusually large absolute net return (-34892.9863%)', 'row 50: unusually large absolute net return (-34893.7994%)', 'row 999: unusually large absolute net return (71.4723%)'], timestamp_convention='ISO 8601 with explicit +05:30 (IST), second precision', fee_formula_check='net_pnl_inr = gross_pnl_inr - fees_inr', feature_contract_version='P1A-O01-v1')"
+    }
+  },
+  "limitations": [
+    "Associational, not causal.",
+    "Holding duration is only known after trade closure.",
+    "Synthetic recovery does not prove live-market generalization.",
+    "The null is a false-discovery comparison, not a guarantee that every sample correlation is zero."
+  ]
+}
